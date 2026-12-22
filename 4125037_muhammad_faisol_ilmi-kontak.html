@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hubungi Saya - Muhammad Faisol Ilmi</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background-color: bisque;
+            color: black;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        main { max-width: 480px; margin: 0 auto; }
+        header {
+            background-color: rgb(56, 100, 118);
+            color: aliceblue;
+            border: 2px solid #000;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        form {
+            background-color: white;
+            border: 2px solid #000;
+            border-top: none;
+            padding: 20px;
+        }
+        label { display: block; font-weight: bold; margin-bottom: 6px; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            font: inherit;
+        }
+        textarea { resize: vertical; }
+        input.salah, textarea.salah { border: 2px solid #b00020; }
+        .error {
+            display: block;
+            color: #b00020;
+            min-height: 1.4em;
+            margin: 4px 0 10px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: rgb(56, 100, 118);
+            color: aliceblue;
+            border: none;
+            border-radius: 4px;
+            font: inherit;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Hubungi Saya</h1>
+            <p>Muhammad Faisol Ilmi</p>
+        </header>
+
+        <!-- novalidate: validasi bawaan browser dimatikan, diganti JavaScript -->
+        <form id="form-kontak" novalidate>
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama">
+            <small class="error" id="error-nama" aria-live="polite"></small>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+            <small class="error" id="error-email" aria-live="polite"></small>
+
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="5"></textarea>
+            <small class="error" id="error-pesan" aria-live="polite"></small>
+
+            <button type="submit">Kirim pesan</button>
+        </form>
+    </main>
+
+    <script>
+        const form = document.querySelector("#form-kontak");
+        const nama = document.querySelector("#nama");
+        const email = document.querySelector("#email");
+        const pesan = document.querySelector("#pesan");
+
+        // Menampilkan atau menghapus pesan error di bawah field.
+        // Mengembalikan true kalau field valid (teks error kosong).
+        function tampilkanError(input, teks) {
+            document.querySelector("#error-" + input.id).textContent = teks;
+            input.classList.toggle("salah", teks !== "");
+            return teks === "";
+        }
+
+        function validasiNama() {
+            if (nama.value.trim() === "") {
+                return tampilkanError(nama, "Nama wajib diisi.");
+            }
+            return tampilkanError(nama, "");
+        }
+
+        function validasiEmail() {
+            const isi = email.value.trim();
+            if (isi === "") {
+                return tampilkanError(email, "Email wajib diisi.");
+            }
+            if (!isi.includes("@")) {
+                return tampilkanError(email, "Email harus mengandung karakter @.");
+            }
+            return tampilkanError(email, "");
+        }
+
+        function validasiPesan() {
+            const isi = pesan.value.trim();
+            if (isi === "") {
+                return tampilkanError(pesan, "Pesan wajib diisi.");
+            }
+            if (isi.length < 10) {
+                return tampilkanError(pesan, "Pesan minimal 10 karakter.");
+            }
+            return tampilkanError(pesan, "");
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Semua dipanggil dulu supaya semua error muncul sekaligus
+            const namaValid = validasiNama();
+            const emailValid = validasiEmail();
+            const pesanValid = validasiPesan();
+
+            if (namaValid && emailValid && pesanValid) {
+                alert("Pesan berhasil dikirim!");
+                form.reset();
+            }
+        });
+
+        // Event tambahan: cek saat pengguna pindah field
+        nama.addEventListener("change", validasiNama);
+        email.addEventListener("change", validasiEmail);
+        pesan.addEventListener("change", validasiPesan);
+    </script>
+</body>
+</html>
